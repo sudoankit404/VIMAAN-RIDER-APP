@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vimaan Rider — Drive & earn</title><meta name="theme-color" content="#5b4bff">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5b4bff;--c:#12c2e9;--ink:#0f1226;--mut:#5d6280;--alt:#f5f6ff;--line:#e4e6f5;--g:linear-gradient(135deg,#5b4bff,#12c2e9)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;overflow:hidden;max-width:520px;margin:auto;position:relative}
+p{color:var(--mut)}.fine{font-size:.78rem;color:var(--mut)}.hide{display:none!important}.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;padding:.85rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:700 1rem inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--g);color:#fff;border:0;box-shadow:0 8px 22px -8px var(--p)}.btn.sm{width:auto;padding:.45rem .9rem;font-size:.85rem}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.red{color:#dc2626}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.4rem}.lm{width:36px;height:36px;border-radius:11px;background:var(--g);display:grid;place-items:center}.tag{background:var(--alt);color:var(--p);font-size:.68rem;font-weight:800;padding:.15rem .5rem;border-radius:8px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;font:inherit;margin-bottom:.7rem;background:#fff}.in:focus{outline:0;border-color:var(--p)}
+.err{color:#dc2626;font-size:.85rem;min-height:1.2em;margin-bottom:.4rem}
+.ov{position:absolute;inset:0;z-index:60;background:#fff;overflow:auto;padding:calc(1.2rem + env(safe-area-inset-top)) 1.2rem 2rem}
+#auth{background:radial-gradient(70% 40% at 90% 0,#e4e0ff,transparent),radial-gradient(50% 30% at 0 20%,#d6f6ff,transparent),#fff}
+#auth h1{font-size:1.9rem;line-height:1.12;font-weight:800;letter-spacing:-.03em;margin:1.6rem 0 .5rem}
+.tabs{display:flex;background:var(--alt);border-radius:12px;padding:4px;margin:1rem 0}.tabs button{flex:1;border:0;background:none;padding:.55rem;border-radius:9px;font:700 .9rem inherit;font-family:inherit;cursor:pointer}.tabs .on{background:#fff;box-shadow:0 2px 8px #0002;color:var(--p)}
+.phone{display:flex;gap:.5rem}.phone span{padding:.8rem;background:var(--alt);border-radius:12px;font-weight:700;height:fit-content}
+.scr{position:absolute;inset:0;bottom:calc(64px + env(safe-area-inset-bottom));overflow:auto;padding:calc(1rem + env(safe-area-inset-top)) 1rem 1rem}
+nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:flex}
+nav button{flex:1;border:0;background:none;font:700 .7rem inherit;font-family:inherit;color:var(--mut);display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer}nav button i{font-style:normal;font-size:1.3rem}nav .on{color:var(--p)}
+h2.pg{font-size:1.6rem;font-weight:800;margin:.3rem 0 1rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.7rem}.row{display:flex;justify-content:space-between;align-items:center;gap:.7rem}
+.ban{border-radius:12px;padding:.7rem .9rem;margin-bottom:.6rem;font-size:.9rem}.warn{background:#fff4e5}.bad{background:#ffe5e5}.good{background:#e6f9ee}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2;cursor:pointer}.sw i{position:absolute;inset:0;background:#cfd3ea;border-radius:99px;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+i{background:#22c55e}.sw input:checked+i:after{left:25px}.sw input:disabled+i{opacity:.5}
+.big{text-align:center;padding:1.6rem;background:var(--alt);border-radius:20px}.big .ic{font-size:3rem}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;background:var(--alt);border-radius:14px;padding:.8rem;margin:.7rem 0;text-align:center}.info span{font-size:.72rem;color:var(--mut);display:block}.info b{font-size:1rem}
+.wal{background:var(--g);color:#fff;border-radius:20px;padding:1.2rem;margin-bottom:1rem}.wal p{color:#e8f9ff}.wal b{font-size:2.2rem;display:block}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.g3 .card{padding:.7rem;margin:0}.g3 b{font-size:1.05rem;display:block}
+.z{display:flex;align-items:center;gap:.7rem;border:1.5px solid var(--line);border-radius:14px;padding:.7rem .9rem;margin-bottom:.5rem}.z.ok{border-color:#22c55e;background:#f0fdf4}.z b{flex:1;text-transform:capitalize}
+label.up{cursor:pointer;color:var(--p);font-weight:700;font-size:.9rem}label.up input{display:none}
+.toast{position:absolute;left:50%;top:calc(1rem + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:14px;z-index:99;max-width:92%;display:none;font-size:.9rem;text-align:center}
+.demo{position:fixed;right:.5rem;bottom:calc(72px + env(safe-area-inset-bottom));z-index:80}.demo>button{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:.5rem .8rem;font:700 .75rem inherit;font-family:inherit;opacity:.85}
+.demo .pn{display:none;position:absolute;right:0;bottom:2.6rem;width:270px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;box-shadow:0 12px 40px -10px #0006;font-size:.82rem}.demo.open .pn{display:block}.demo .pn label{display:block;margin:.35rem 0}.demo .pn input[type=range]{width:100%}
+.stars{display:flex;gap:.3rem}
+.ring{position:absolute;inset:8% 14%;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 999px #0007;transition:border-color .2s}.ring.ok{border-color:#22c55e}
+</style></head><body>
+
+<!-- ===== AUTH ===== -->
+<div id="auth" class="ov"><div class="logo"><span class="lm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 3l-6 18-3.2-7.8z" fill="#fff"/></svg></span>vimaan <span class="tag">RIDER</span></div>
+<h1>Drive with Vimaan.<br><span class="grad">Earn on your terms.</span></h1><p>Keep 92% of every fare. Withdraw to your UPI.</p>
+<div class="tabs" id="mt"><button data-m="login" class="on">Login</button><button data-m="register">Register</button></div>
+<div id="s1"><div id="regf" class="hide"><input class="in" id="nm" placeholder="Full name (as on licence)" autocomplete="name">
+<select class="in" id="vt"></select><input class="in" id="vm" placeholder="Vehicle make & model"><input class="in" id="pl" placeholder="Number plate" style="text-transform:uppercase"><p class="fine" style="margin-bottom:.7rem">🪪 Aadhaar verification and 🙂 face registration are required to finish registering — you'll do both right after the mobile OTP.</p></div>
+<div class="phone"><span>+91</span><input class="in" id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
+<div class="err" id="e1"></div><button class="btn p" onclick="send()">Send OTP</button><p class="fine" style="margin-top:.6rem">Login needs GPS on and battery 15% or more (or charging).</p></div>
+<div id="s2" class="hide"><p>Enter the 6-digit OTP sent to <b id="to"></b></p><br><input class="in" id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;text-align:center;font-size:1.3rem">
+<div class="err" id="e2"></div><button class="btn p" onclick="verify()">Verify &amp; continue</button><br><button class="btn" onclick="show('s1')">Change number</button></div></div>
+
+<!-- ===== APP ===== -->
+<div id="app" class="hide">
+<div class="scr" id="v-drive"></div><div class="scr hide" id="v-earn"></div><div class="scr hide" id="v-me"></div>
+<nav><button data-t="drive" class="on"><i>🏍️</i>Drive</button><button data-t="earn"><i>👛</i>Earnings</button><button data-t="me"><i>👤</i>Profile</button></nav></div>
+
+<!-- GPS lock -->
+<div id="lock" class="ov hide" style="z-index:90;text-align:center;padding-top:5rem"><div style="font-size:4rem">📍</div><h2 style="margin:.6rem 0">Location required</h2><p id="lockTxt">Turn on GPS (high accuracy). The app stays locked and you receive no rides until it is on.</p><br><button class="btn p" onclick="retryGps()">I turned it on — check again</button></div>
+<!-- Finish trip -->
+<div id="insp" class="ov hide" style="z-index:70"></div>
+<!-- Emergency contacts -->
+<div id="cts" class="ov hide" style="z-index:75"></div>
+<!-- Aadhaar verification (registration + profile) -->
+<div id="aad" class="ov hide" style="z-index:88"></div>
+<!-- Face verification (required to go online) -->
+<div id="face" class="ov hide" style="z-index:85"></div>
+
+<div class="demo" id="demo"><button onclick="$('#demo').classList.toggle('open')">⚙ demo controls</button><div class="pn">
+<b>Simulate the phone</b><p class="fine">A browser can't switch a phone's GPS or battery, so use these to test the rules.</p>
+<label>Battery: <b id="batv">80</b>%<input type="range" id="bat" min="1" max="100" value="80"></label>
+<label><input type="checkbox" id="chg"> Charger / power bank connected</label><label><input type="checkbox" id="gpsoff"> GPS switched OFF</label>
+<label><input type="checkbox" id="realbat"> Use real battery (Chrome/Android only)</label>
+<button class="btn sm" style="margin-top:.4rem" onclick="simLost()">Simulate lost-item report</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*RULES — identical to the backend / Flutter app*/
+const LOW=15, DUES=500, MIN_PAYOUT=100, COMMISSION=.08, UPI_RE=/^[\w.\-]{2,}@[a-zA-Z]{2,}$/;
+const TARIFF={bike:[20,6],auto:[30,9],mini:[40,11],sedan:[50,13],xl:[70,16]};           // sample tariff: base, per km
+const CAR=["back_seat","front_passenger_seat","floor_and_door_pockets","boot","dashboard_and_cup_holders"];
+const ZONES={bike:["seat","storage_box","footrest_and_surroundings"],auto:["rear_seat","floor","luggage_area","dashboard_and_door_sides"],mini:CAR,sedan:CAR,xl:[...CAR,"third_row"]};
+const round2=n=>Math.round(n*100)/100;
+function loginBlock(bat,charging,gps){if(!gps)return"Turn on GPS / location to log in.";if(bat<LOW&&!charging)return"Battery is below 15%. Charge your phone to log in.";return null}
+function batteryAction(bat,charging,onRide){const low=bat<=LOW&&!charging;return !low?"ok":onRide?"warn":"logout"}
+function netEarning(pay,fare){return pay==="cash"?-round2(fare*COMMISSION):round2(fare*(1-COMMISSION))}   // cash: rider keeps cash, owes the fee
+function onlineBlock(r,lostOpen){if(!r.contacts.length)return"Add your compulsory emergency contact first.";if(!(r.aadhaar&&r.aadhaar.ok))return"Verify your Aadhaar card first (Profile → Aadhaar).";if(r.kyc!=="approved")return"Your account is under review — upload your documents and wait for approval.";
+  if(lostOpen)return"Resolve the open lost-item case before taking new rides.";if(r.balance<-DUES)return"Clear your unpaid platform fees (over ₹"+DUES+") to go online.";return null}
+function canComplete(zones,done,pay,cashOk,paid){return zones.every(z=>done.includes(z))&&(pay==="wallet"||(pay==="cash"&&cashOk)||(pay==="upi"&&paid))}
+function payoutBlock(amt,bal,upi,pending,kyc){if(kyc!=="approved")return"Your account must be approved first.";if(!upi)return"Add your UPI ID in Profile first.";if(!(amt>=MIN_PAYOUT))return"Minimum withdrawal is ₹"+MIN_PAYOUT+".";
+  if(amt>bal)return"You can withdraw up to your available balance of ₹"+Math.max(0,Math.floor(bal*100)/100)+".";if(pending)return"You already have a withdrawal in progress.";return null}
+/*END RULES*/
+
+/* ================= CONFIG ================= */
+const CONFIG={DEMO_OTP:true, DEMO_AUTO_APPROVE:true, REAL_GPS:true, FACE_VERIFY:true};   // DEMO_AUTO_APPROVE: in real use an admin approves riders. REAL_GPS:false skips the browser GPS check.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],inr=n=>(n<0?"−":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function toast(t,ms=4500){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms)}
+const VEH={bike:"Bike",auto:"Auto",mini:"Mini car",sedan:"Sedan",xl:"XL (6 seats)"},DOCS={licence:"Driving licence",rc:"Vehicle RC",selfie:"Selfie with vehicle"};
+$("#vt").innerHTML=Object.entries(VEH).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const PL=["Connaught Place","IGI Airport T3","India Gate","New Delhi Railway Station","Hauz Khas","Saket","Noida Sector 18","Gurugram Cyber Hub"],NAMES=["Asha","Rohan","Meera","Karan","Priya","Imran","Neha"];
+let mode="login",pend=null,me=null,R=null,online=false,faceOk=false,expT=null,reqTimer=null,tickT=null,gpsOk=true,paidTimer=null,cashOk=false;
+
+/* ================= device (battery + GPS) ================= */
+$("#bat").oninput=()=>{$("#batv").textContent=$("#bat").value;tick()};["chg","gpsoff","realbat"].forEach(i=>$("#"+i).onchange=tick);
+/* Location is requested ONCE, at login: one long-lived watch is started and kept for the session (no repeated permission prompts).
+   GPS counts as "off" only if permission is denied / position unavailable (or no first fix yet). */
+let gpsWatch=null,gpsErr=null;
+function startGps(){if(!navigator.geolocation){gpsErr=2;return Promise.resolve(false)}
+  if(gpsWatch!=null)return Promise.resolve(!gpsErr);gpsErr=3;   // 3 = waiting for the first fix
+  return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+    gpsWatch=navigator.geolocation.watchPosition(()=>{gpsErr=null;fin(true)},e=>{gpsErr=e.code;fin(false)},{enableHighAccuracy:true,maximumAge:10000});
+    setTimeout(()=>fin(!gpsErr),12000)})}
+function stopGps(){if(gpsWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsErr=null}
+async function retryGps(){stopGps();await startGps();tick()}   // only when the rider taps the button on the lock screen
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"geolocation"}).then(pm=>{pm.onchange=()=>{   // silent: reacts if the rider changes the permission in browser settings
+  if(pm.state==="denied"){gpsErr=1;if(me)tick()}else if(pm.state==="granted"&&gpsWatch==null&&me){startGps().then(tick)}}}).catch(()=>{});
+async function device(){let bat=+$("#bat").value,chg=$("#chg").checked;
+  if($("#realbat").checked&&navigator.getBattery){try{const b=await navigator.getBattery();bat=Math.round(b.level*100);chg=b.charging}catch{}}
+  let gps=!$("#gpsoff").checked;
+  if(gps&&CONFIG.REAL_GPS)gps=gpsWatch!=null&&!gpsErr;
+  return{bat,chg,gps}}
+const users=()=>st.get("vm_users",[]),rkey=m=>"vm_rider_"+m,saveR=()=>st.set(rkey(me.mobile),R);
+
+/* ================= auth ================= */
+$("#mt").onclick=e=>{if(!e.target.dataset.m)return;mode=e.target.dataset.m;$$("#mt button").forEach(b=>b.classList.toggle("on",b===e.target));$("#regf").classList.toggle("hide",mode!=="register");$("#e1").textContent=""};
+function show(id){$("#s1").classList.toggle("hide",id!=="s1");$("#s2").classList.toggle("hide",id!=="s2")}
+async function send(){const m=$("#mob").value.trim(),e=$("#e1");if(!/^[6-9]\d{9}$/.test(m))return e.textContent="Enter a valid 10-digit mobile number.";
+  const ex=users().find(u=>u.mobile===m);
+  if(mode==="register"){if($("#nm").value.trim().length<2||$("#pl").value.trim().length<4)return e.textContent="Enter your name and the vehicle number plate.";if(ex)return e.textContent="Already registered — please log in."}
+  else if(!ex||ex.role!=="rider")return e.textContent=ex?"This number is a "+ex.role+" account.":"No account found — please register.";
+  if(CONFIG.REAL_GPS&&!$("#gpsoff").checked)await startGps();   // the one and only location prompt
+  const d=await device(),b=loginBlock(d.bat,d.chg,d.gps);if(b)return e.textContent=b+(!d.gps&&gpsErr===1?" Location is blocked — allow it with the lock icon in the address bar, then try again.":"");   // checked BEFORE the OTP is used
+  const code=String(Math.floor(1e5+Math.random()*9e5));pend={m,code};if(CONFIG.DEMO_OTP)toast("Demo OTP: "+code,15000);$("#to").textContent="+91 "+m;$("#otp").value="";show("s2")}
+async function verify(){if(!pend||$("#otp").value.trim()!==pend.code)return $("#e2").textContent="Incorrect OTP.";const m=pend.m;
+  let u=users().find(x=>x.mobile===m);
+  if(!u){const nm=$("#nm").value.trim(),vt=$("#vt").value,vm=$("#vm").value.trim(),pl=$("#pl").value.trim().toUpperCase();
+    /* registration is NOT complete until BOTH the Aadhaar is verified and the face is registered */
+    openAadhaar(rec=>openFace("signup",{back:()=>show("s1"),cb:d=>{
+        if(users().some(x=>x.mobile===m))return;
+        if(faceTaken(d)){toast("This face is already registered to another rider account.",7000);return show("s1")}
+        const nu={name:nm,mobile:m,role:"rider",joined:new Date().toISOString().slice(0,10)};st.set("vm_users",[...users(),nu]);
+        st.set(rkey(m),{kyc:"pending",docs:{},upi:"",vtype:vt,vehicle:vm,plate:pl,contacts:[],balance:0,rides:[],payouts:[],ride:null,low:false,lost:null,aadhaar:rec,face:{d,at:Date.now()},faceFails:0});
+        st.set("vm_session",nu);start(nu)}}),
+      ()=>show("s1"),"Back to registration","Almost there: verify your Aadhaar card, then register your face to finish signing up.",m);return}
+  st.set("vm_session",u);start(u)}
+function start(u){me=u;R=st.get(rkey(u.mobile));$("#auth").classList.add("hide");$("#app").classList.remove("hide");online=false;faceOk=false;if(R.ride&&R.ride.status!=="ongoing"){R.ride=null;saveR()}   // un-started rides never carry over to a new login
+  if(!R.contacts.length)openContacts(true);renderAll();clearInterval(tickT);tickT=setInterval(tick,4000);tick()}
+function endSession(msg){closeFace(true);AD=null;$("#aad").classList.add("hide");faceOk=false;stopGps();clearInterval(tickT);clearTimeout(reqTimer);reqTimer=null;online=false;st.set("vm_session",null);me=R=null;$("#lock").classList.add("hide");$("#insp").classList.add("hide");$("#cts").classList.add("hide");
+  $("#app").classList.add("hide");$("#auth").classList.remove("hide");show("s1");if(msg)alert(msg)}
+function logout(){if(R.ride)return toast("Finish your active trip before logging out.");endSession()}
+function delAcc(){if(R.ride||R.payouts.some(p=>p.status==="requested"))return toast("Finish your trip / wait for your withdrawal first.");if(!confirm("Permanently delete your account and data?"))return;
+  st.set("vm_users",users().filter(u=>u.mobile!==me.mobile));localStorage.removeItem(rkey(me.mobile));endSession()}
+
+/* ================= 4-second check: GPS lock, battery rules, ride requests ================= */
+function goOffline(){online=false;faceOk=false;clearTimeout(reqTimer);reqTimer=null;clearTimeout(expT);if(R&&R.ride&&R.ride.status==="requested"){R.ride=null;saveR()}}
+async function tick(){if(!me)return;const d=await device();gpsOk=d.gps;
+  if(online&&(!faceOk&&CONFIG.FACE_VERIFY))goOffline();   // can never be online without a passed face check
+  const act=batteryAction(d.bat,d.chg,!!R.ride);R.low=act==="warn";saveR();
+  if(act==="logout")return endSession("Battery is 15% or lower and the phone is not charging.\n\nYou have been logged out. Charge your phone to log in again.");
+  $("#lock").classList.toggle("hide",gpsOk);if(!gpsOk&&(!R.ride||R.ride.status==="requested"))goOffline()
+  if(online&&!R.ride&&gpsOk&&!reqTimer&&!R.low){reqTimer=setTimeout(newRide,4000+Math.random()*5000)}
+  renderDrive()}
+function newRide(){reqTimer=null;if(!online||(CONFIG.FACE_VERIFY&&!faceOk)||R.ride||R.low||!gpsOk)return;
+  let a=PL[Math.floor(Math.random()*PL.length)],b;do{b=PL[Math.floor(Math.random()*PL.length)]}while(b===a);
+  const km=+(2+Math.random()*13).toFixed(1),[bs,pk]=TARIFF[R.vtype],pay=["cash","upi","wallet"][Math.floor(Math.random()*3)];
+  R.ride={id:Date.now()%100000,customer:NAMES[Math.floor(Math.random()*NAMES.length)],pickup:a,drop:b,km,fare:round2(bs+pk*km),pay,otp:String(1000+Math.floor(Math.random()*9000)),status:"requested",photos:{},paid:pay==="wallet"};
+  saveR();toast("New ride request!");const id=R.ride.id;clearTimeout(expT);
+  expT=setTimeout(()=>{if(R&&R.ride&&R.ride.id===id&&R.ride.status==="requested"){R.ride=null;saveR();toast("Ride request expired.");renderDrive();tick()}},30000);renderDrive()}
+/* a ride can be accepted ONLY while online (GPS on + face verified) */
+function acceptRide(){const r=R&&R.ride;if(!r||r.status!=="requested")return;if(!online||!gpsOk||(CONFIG.FACE_VERIFY&&!faceOk)){R.ride=null;saveR();renderDrive();return toast("Go online (with face verification) to accept rides.",6000)}
+  clearTimeout(expT);r.status="assigned";saveR();toast("Ride accepted. Go to pickup.");renderDrive()}
+function declineRide(){if(!R.ride||R.ride.status!=="requested")return;clearTimeout(expT);R.ride=null;saveR();renderDrive();tick()}
+
+/* ================= tabs + render ================= */
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+function tab(t){["drive","earn","me"].forEach(x=>$("#v-"+x).classList.toggle("hide",x!==t));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));renderAll()}
+let lastSig=null;
+function renderAll(){lastSig=null;renderDrive();renderEarn();renderMe()}
+function lostOpen(){return R.lost==="open"||R.lost==="returned"}
+function renderDrive(){if(!R)return;const r=R.ride,blk=onlineBlock(R,lostOpen());
+  const sig=JSON.stringify([online,gpsOk,R.kyc,R.low,R.lost,R.balance<-DUES,R.contacts.length,!!(R.aadhaar&&R.aadhaar.ok),r&&[r.id,r.status]]);if(sig===lastSig)return;lastSig=sig;   // only redraw when something changed, so the OTP box is not wiped while typing
+ let h=`<div class="row"><div class="logo" style="font-size:1.2rem">vimaan <span class="tag">RIDER</span></div>
+<div class="row"><b style="color:${online?"#16a34a":"#5d6280"}">${online?"Online":"Offline"}</b><label class="sw"><input type="checkbox" id="onl" ${online?"checked":""} ${r&&r.status!=="requested"?"disabled":""}><i></i></label></div></div><br>`;
+  if(R.kyc!=="approved")h+=`<div class="ban warn">Your account is under review. Upload your licence, RC and selfie in Profile${CONFIG.DEMO_AUTO_APPROVE?" (demo: approval is instant once all 3 are uploaded)":""}.</div>`;
+  if(!(R.aadhaar&&R.aadhaar.ok))h+=`<div class="ban warn">Verify your Aadhaar card in Profile to go online.</div>`;
+  if(R.low)h+=`<div class="ban warn">Battery low. Finish this ride — you will be logged out right after it is completed and paid. Plug in a charger to stay logged in.</div>`;
+  if(lostOpen())h+=`<div class="ban bad">A customer reported a lost item. You can't take new rides until it is resolved — see Profile → Lost item.</div>`;
+  if(R.balance<-DUES)h+=`<div class="ban bad">You owe ${inr(-R.balance)} in platform fees. Clear them in Earnings to go online.</div>`;
+  if(!r)h+=`<div class="big"><div class="ic">${online?"📡":"⏻"}</div><h2>${online?"Waiting for ride requests…":"You are offline"}</h2><p>${online?"Keep this page open and GPS on. Rides go to the nearest approved rider with your vehicle type.":"Switch on to receive rides — you will verify your face first. GPS and battery are monitored while you are logged in."}</p></div>`;
+  else if(r.status==="requested")h+=`<div class="card"><h2 style="font-size:1.35rem">New ride request</h2><p><b>${esc(r.customer)}</b></p><p>Pickup: ${esc(r.pickup)}<br>Drop: ${esc(r.drop)}</p>
+    <div class="info"><div><span>Fare</span><b>${inr(r.fare)}</b></div><div><span>Pay</span><b>${r.pay.toUpperCase()}</b></div><div><span>Distance</span><b>${r.km} km</b></div></div>
+    <button class="btn p" onclick="acceptRide()">Accept ride</button><br><button class="btn red" onclick="declineRide()">Decline</button><p class="fine" style="margin-top:.4rem">This request expires in 30 seconds.</p></div>`;
+  else{const asg=r.status==="assigned";h+=`<div class="card"><h2 style="font-size:1.35rem">${asg?"Go to pickup":"Trip in progress"}</h2><p><b>${esc(r.customer)}</b></p><p>${asg?"Pickup: "+esc(r.pickup):"Drop: "+esc(r.drop)}</p>
+    <div class="info"><div><span>Fare</span><b>${inr(r.fare)}</b></div><div><span>Pay</span><b>${r.pay.toUpperCase()}</b></div><div><span>Distance</span><b>${r.km} km</b></div></div>
+    <button class="btn" onclick="navTo()">🧭 Navigate ${asg?"to pickup":"to drop"}</button><br>`;
+    if(asg)h+=`<input class="in" id="rotp" inputmode="numeric" maxlength="4" placeholder="Customer's 4-digit ride OTP" style="text-align:center;font-size:1.2rem;letter-spacing:.3em"><p class="fine">(demo) customer's OTP: <b>${r.otp}</b></p><br><button class="btn p" onclick="startTrip()">Start trip</button><br><button class="btn red" onclick="cancelRide()">Cancel ride</button>`;
+    else h+=`<p class="fine">Live location is being shared with your emergency contacts. At the destination, photograph the vehicle, confirm payment, then finish. You can't take the next ride until then.</p><br><button class="btn p" onclick="openInsp()">Finish trip</button>`;h+="</div>"}
+  $("#v-drive").innerHTML=h;const sw=$("#onl");if(sw)sw.onchange=()=>{if(sw.checked){const b=blk||(!gpsOk&&"Turn on GPS first.");if(b){sw.checked=false;return toast(b,6000)}sw.checked=false;if(CONFIG.FACE_VERIFY)openFace("online");else{online=true;faceOk=true;tick()}}else{goOffline();renderDrive()}}}
+function navTo(){const r=R.ride;toast("Opens Google Maps to "+(r.status==="assigned"?r.pickup:r.drop)+" in the real app")}
+function startTrip(){const r=R.ride;if(!r||r.status!=="assigned")return;if($("#rotp").value.trim()!==r.otp)return toast("Wrong OTP — ask the customer again.");r.status="ongoing";saveR();toast("Trip started. Live location sharing with emergency contacts has begun.",6000);renderDrive()}
+function cancelRide(){if(R.ride&&R.ride.status==="ongoing")return toast("The trip has started — it can't be cancelled after OTP confirmation.");R.ride=null;saveR();renderDrive();tick()}
+
+/* ================= finish trip: photos of every area + payment ================= */
+function openInsp(){const r=R.ride;cashOk=false;clearTimeout(paidTimer);if(r.pay==="upi"&&!r.paid)paidTimer=setTimeout(()=>{if(R&&R.ride){R.ride.paid=true;saveR();drawInsp()}},4500);drawInsp();$("#insp").classList.remove("hide")}
+function drawInsp(){const r=R.ride;if(!r)return;const zs=ZONES[R.vtype],done=Object.keys(r.photos);
+  $("#insp").innerHTML=`<div class="row"><h2 class="pg" style="margin:0">Finish trip</h2><button class="btn sm" onclick="$('#insp').classList.add('hide')">✕</button></div><br><b>1. Photograph every area of the vehicle</b><p class="fine">So nothing is left behind. Take each photo now with the camera.</p><br>
+  ${zs.map(z=>`<div class="z ${r.photos[z]?"ok":""}"><span>${r.photos[z]?"✅":"📷"}</span><b>${z.replace(/_/g," ")}</b><label class="up">${r.photos[z]?"Retake":"Take photo"}<input type="file" accept="image/*" capture="environment" onchange="photo('${z}',this)"></label></div>`).join("")}
+  <br><b>2. Payment</b><br>${r.pay==="cash"?`<label class="z"><input type="checkbox" id="cashok" ${cashOk?"checked":""} onchange="cashOk=this.checked;drawInsp()"> I collected ${inr(r.fare)} in cash</label><p class="fine">You keep the cash; Vimaan's 8% fee (${inr(r.fare*COMMISSION)}) is deducted from your wallet.</p>`:r.pay==="wallet"?`<div class="z ok"><span>✅</span><b>Paid from the customer's Vimaan Wallet</b></div>`:`<div class="z ${r.paid?"ok":""}"><span>${r.paid?"✅":"⏳"}</span><b>${r.paid?"Online payment received":"Waiting for the customer to pay online…"}</b></div>`}
+  <br><button class="btn p" ${canComplete(zs,done,r.pay,cashOk,r.paid)?"":"disabled"} onclick="completeTrip()">Complete trip</button><p class="fine" style="margin-top:.5rem">Unlocks after every photo is taken and payment is confirmed.</p>`}
+function photo(z,inp){if(!inp.files[0])return;R.ride.photos[z]=inp.files[0].name;saveR();drawInsp()}   // demo stores only the file name; the real app uploads the photo to the server
+function completeTrip(){const r=R.ride;if(!canComplete(ZONES[R.vtype],Object.keys(r.photos),r.pay,cashOk,r.paid))return;
+  const net=netEarning(r.pay,r.fare);R.balance=round2(R.balance+net);R.rides.unshift({id:r.id,fare:r.fare,pay:r.pay,net,t:Date.now(),type:R.vtype});R.ride=null;const low=R.low;saveR();$("#insp").classList.add("hide");clearTimeout(paidTimer);
+  if(low)return endSession("Battery low (15% or below). Trip completed and paid — you have been logged out.\n\nCharge your phone to log in again.");
+  toast(r.pay==="cash"?"Trip completed. Platform fee deducted from wallet.":"Trip completed. "+inr(net)+" added to your wallet.");renderAll();tick()}
+
+/* ================= earnings + withdrawals ================= */
+const sum=(ms)=>{const x=R.rides.filter(r=>Date.now()-r.t<ms&&r.pay!==undefined);return{n:x.length,net:x.reduce((a,r)=>a+(r.pay==="cash"?r.fare*(1-COMMISSION):r.net),0)}};   // "earned" counts the whole net fare, cash or not
+function renderEarn(){if(!R)return;const day=new Date().setHours(0,0,0,0),t=sum(Date.now()-day),w=sum(7*864e5),mo=sum(30*864e5),pend=R.payouts.some(p=>p.status==="requested");
+  $("#v-earn").innerHTML=`<h2 class="pg">Earnings</h2><div class="wal"><p>${R.balance<0?"Platform fees you owe":"Available to withdraw"}</p><b>${inr(R.balance)}</b>${R.balance<0?`<button class="btn sm" style="margin-top:.5rem" onclick="clearFees()">Pay ₹500 to clear fees (demo)</button>`:""}</div>
+  ${R.balance<0?`<p class="fine">On cash rides you keep the cash and Vimaan's 8% fee is deducted here. Owing more than ₹${DUES} blocks you from going online.</p><br>`:""}
+  <div class="g3"><div class="card"><span class="fine">Today</span><b>${inr(t.net)}</b><span class="fine">${t.n} rides</span></div><div class="card"><span class="fine">7 days</span><b>${inr(w.net)}</b><span class="fine">${w.n} rides</span></div><div class="card"><span class="fine">30 days</span><b>${inr(mo.net)}</b><span class="fine">${mo.n} rides</span></div></div><p class="fine">You keep 92% of every fare.</p><br>
+  <div class="card"><b>Withdraw to UPI</b><p class="fine">To: ${esc(R.upi||"no UPI ID — add one in Profile")} · minimum ${inr(MIN_PAYOUT)} · no maximum — withdraw any amount up to your balance${pend?" · one withdrawal in progress":""}</p><br><div class="row" style="margin-bottom:.7rem"><input class="in" id="wamt" inputmode="decimal" placeholder="Amount ₹" style="margin:0"><button class="btn sm" onclick="$('#wamt').value=Math.floor(Math.max(0,R.balance)*100)/100">All</button></div><button class="btn p" onclick="withdraw()">Withdraw</button></div>
+  <b>Withdrawals</b>${R.payouts.length?R.payouts.map(p=>`<div class="card row"><span>${inr(p.amount)} → ${esc(p.upi)}<br><span class="fine">${p.status}${p.ref?" · ref "+esc(p.ref):""}</span></span>${p.status==="requested"?`<button class="btn sm" onclick="demoPaid(${p.id})">(demo) admin paid</button>`:""}</div>`).join(""):'<p class="fine">None yet.</p>'}
+  <br><b>Recent trips</b>${R.rides.length?R.rides.slice(0,15).map(r=>`<div class="card row"><span>Trip #${r.id} · ${r.pay}<br><span class="fine">Fare ${inr(r.fare)} · ${new Date(r.t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</span></span><b style="color:${r.net<0?"#dc2626":"#16a34a"}">${r.net<0?"fee "+inr(r.net):"+"+inr(r.net)}</b></div>`).join(""):'<p class="fine">No trips yet.</p>'}`}
+function withdraw(){const amt=Math.round((+$("#wamt").value)*100)/100,b=payoutBlock(amt,R.balance,R.upi,R.payouts.some(p=>p.status==="requested"),R.kyc);if(b)return toast(b,6000);
+  R.payouts.unshift({id:Date.now()%1e6,amount:amt,upi:R.upi,status:"requested"});R.balance=round2(R.balance-amt);saveR();toast("Withdrawal requested. Vimaan will send it to your UPI.");renderAll()}
+function demoPaid(id){const p=R.payouts.find(x=>x.id===id);p.status="paid";p.ref="UTR"+Math.floor(Math.random()*1e9);saveR();renderEarn()}
+function clearFees(){R.balance=round2(R.balance+500);saveR();toast("₹500 added (demo — the real app uses Razorpay).");renderAll()}
+
+/* ================= profile: documents, vehicle, UPI, contacts, lost item ================= */
+function renderMe(){if(!R)return;const docs=Object.keys(R.docs),col=R.kyc==="approved"?"#16a34a":"#f59e0b";
+  $("#v-me").innerHTML=`<h2 class="pg">Profile</h2><div class="card row"><span><b>${esc(me.name)}</b><br><span class="fine">+91 ${esc(me.mobile)}</span></span><span class="tag" style="color:${col}">${R.kyc==="approved"?"APPROVED":"IN REVIEW"}</span></div>
+  <b>Documents (take with the camera)</b>${Object.entries(DOCS).map(([k,v])=>`<div class="z ${R.docs[k]?"ok":""}"><span>${R.docs[k]?"✅":"📄"}</span><b style="text-transform:none">${v}</b><label class="up">${R.docs[k]?"Retake":"Upload"}<input type="file" accept="image/*" capture="environment" onchange="doc('${k}',this)"></label></div>`).join("")}<br>
+  <b>Vehicle & payout</b><br><br><select class="in" id="pvt" ${R.kyc==="approved"?"disabled":""}>${Object.entries(VEH).map(([k,v])=>`<option value="${k}" ${k===R.vtype?"selected":""}>${v}</option>`).join("")}</select>
+  <input class="in" id="pvm" placeholder="Make & model" value="${esc(R.vehicle)}"><input class="in" id="ppl" placeholder="Number plate" value="${esc(R.plate)}" style="text-transform:uppercase"><input class="in" id="pupi" placeholder="UPI ID for withdrawals (name@bank)" value="${esc(R.upi)}"><button class="btn p" onclick="saveProfile()">Save</button><br>
+  <div class="card row"><span><b>🪪 Aadhaar</b><br><span class="fine">${R.aadhaar&&R.aadhaar.ok?"Verified ✔ · XXXX XXXX "+esc(R.aadhaar.last4):"Not verified — required to go online."}</span></span>${R.aadhaar&&R.aadhaar.ok?"":`<button class="btn sm" onclick="verifyAadhaar()">Verify</button>`}</div>
+  <div class="card"><b>🙂 Face verification</b><p class="fine">${R.face?"Face registered ✔ — you must pass a live face check every time you go online.":"Not registered yet — you will register your face the first time you go online."}</p>${R.face?`<br><button class="btn sm" onclick="openFace('reenroll')">Re-register face</button>`:""}</div>
+  <div class="card"><b>🛡️ Emergency contacts</b><p class="fine">${R.contacts.length} saved · contact 1 is compulsory</p><br><button class="btn sm" onclick="openContacts(false)">Edit</button></div>
+  <div class="card"><b>📦 Lost item</b><p class="fine">${R.lost===null?"No open case.":R.lost==="open"?"A customer reported a lost item. Return it — you can't take rides until it is resolved.":R.lost==="returned"?"Marked returned. Waiting for the customer to confirm (or 24 hours).":"Case closed."}</p>
+  ${R.lost==="open"?`<br><button class="btn sm" onclick="lostReturned()">I have returned the item</button>`:""}${R.lost==="returned"?`<br><button class="btn sm" onclick="lostConfirm()">(demo) customer confirms</button>`:""}</div>
+  <button class="btn" onclick="logout()">Log out</button><br><button class="btn red" onclick="delAcc()">Delete my account</button>`}
+function doc(k,inp){if(!inp.files[0])return;R.docs[k]=inp.files[0].name;
+  if(Object.keys(R.docs).length===3&&R.kyc!=="approved"){if(CONFIG.DEMO_AUTO_APPROVE){R.kyc="approved";toast("All documents uploaded — approved (demo). In real use an admin reviews them.",6000)}else toast("Documents submitted. Waiting for admin approval.")}saveR();renderAll()}
+function saveProfile(){const upi=$("#pupi").value.trim(),plate=$("#ppl").value.trim().toUpperCase();if(upi&&!UPI_RE.test(upi))return toast("Enter a valid UPI ID, e.g. name@bank");if(plate.length<4)return toast("Enter the number plate");
+  if(R.kyc==="approved"&&plate!==R.plate&&!CONFIG.DEMO_AUTO_APPROVE){R.kyc="pending";toast("New vehicle plate — needs re-approval.")}
+  R.vtype=$("#pvt").value;R.vehicle=$("#pvm").value.trim();R.plate=plate;R.upi=upi;saveR();toast("Saved");renderAll()}
+function simLost(){if(!me)return toast("Log in first.");if(!R.rides.length)return toast("Complete a trip first, then simulate a lost-item report.");R.lost="open";goOffline();saveR();renderAll();toast("A customer reported a lost item (simulated).")}
+function lostReturned(){R.lost="returned";saveR();renderAll()}function lostConfirm(){R.lost="closed";saveR();renderAll();toast("Case closed — you can take rides again.")}
+function openContacts(mandatory){const c=R.contacts;$("#cts").innerHTML=`<h2 class="pg">Emergency contacts</h2><p>When a trip starts (after the customer's OTP), these people get a link to follow the live location until it ends. Contact 1 is compulsory; the other four are optional.</p><br>
+  ${[0,1,2,3,4].map(i=>`<input class="in" id="cn${i}" placeholder="${i?"Contact "+(i+1)+" name (optional)":"Contact 1 name — required"}" value="${esc(c[i]?.name)}"><input class="in" id="cm${i}" inputmode="numeric" maxlength="10" placeholder="Mobile" value="${esc(c[i]?.mobile)}">`).join("")}
+  <div class="err" id="ce"></div><button class="btn p" onclick="saveContacts(${mandatory})">Save contacts</button>${mandatory?"":`<br><button class="btn" onclick="$('#cts').classList.add('hide')">Close</button>`}`;$("#cts").classList.remove("hide")}
+function saveContacts(mandatory){const list=[];for(let i=0;i<5;i++){const n=$("#cn"+i).value.trim(),m=$("#cm"+i).value.trim();if(!n&&!m)continue;
+    if(!n||!/^[6-9]\d{9}$/.test(m)||m===me.mobile||list.some(x=>x.mobile===m))return $("#ce").textContent="Check name and a different 10-digit number in contact "+(i+1);list.push({slot:i+1,name:n,mobile:m})}
+  if(!list.some(x=>x.slot===1))return $("#ce").textContent="Emergency contact 1 is compulsory.";R.contacts=list;saveR();$("#cts").classList.add("hide");toast("Emergency contacts saved");renderAll()}
+
+/* ================= face verification (live camera + blink liveness + face match) ================= */
+const FACE_LIB="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js",FACE_MODELS="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model/";
+const FACE_MATCH=.5,FACE_TRIES=5,FACE_LOCK_MS=5*60e3;   // distance below .5 = same person
+let faceP=null,FC=null;
+function loadFace(){if(faceP)return faceP;faceP=new Promise((res,rej)=>{const go=async()=>{try{try{await faceapi.tf.ready()}catch{}
+    await faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODELS);await faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODELS);await faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODELS);res()}catch(e){rej(e)}};
+  if(window.faceapi)return go();const sc=document.createElement("script");sc.src=FACE_LIB;sc.onload=go;sc.onerror=()=>rej(new Error("load"));document.head.appendChild(sc)});faceP.catch(()=>{faceP=null});return faceP}
+const fmsg=t=>{const e=$("#fmsg");if(e)e.textContent=t},ferr=t=>{const e=$("#ferr");if(e)e.textContent=t};
+async function openFace(purpose,opts={}){if(!R&&purpose!=="signup")return;
+  if(R&&R.faceLock&&Date.now()<R.faceLock)return toast("Too many failed face checks. Try again in "+Math.ceil((R.faceLock-Date.now())/60000)+" min.",6000);
+  closeFace(true);const fc=FC={purpose,step:purpose!=="signup"&&R.face?"verify":"enroll",run:true,cb:opts.cb,back:opts.back};
+  $("#face").innerHTML=`<div class="row"><h2 class="pg" style="margin:0">Face verification</h2><button class="btn sm" onclick="closeFace()">✕</button></div>
+   ${purpose==="signup"?`<p class="fine" style="margin-top:.4rem">Final step: register your face. You will verify it with the camera every time you go online.</p>`:""}<p id="fmsg" style="margin-top:.6rem"></p><div style="position:relative;width:100%;max-width:380px;aspect-ratio:3/4;margin:1rem auto;border-radius:24px;overflow:hidden;background:#000"><video id="fvid" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video><div class="ring" id="fring"></div></div>
+   <div class="err" id="ferr" style="text-align:center"></div><button class="btn" onclick="closeFace()">Cancel</button><p class="fine" style="margin-top:.6rem;text-align:center">Your camera image is processed on this device and not saved. Only a numeric face template is stored.</p>`;
+  $("#face").classList.remove("hide");fmsg("Loading face recognition…");
+  try{await loadFace()}catch{if(FC===fc){ferr("Face recognition could not load. Check your internet connection and try again — you can't go online without it.");fc.run=false}return}
+  if(FC!==fc)return;
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const v=$("#fvid");v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});await v.play()}
+  catch{if(FC===fc){ferr("Camera access is required. Allow the camera (and open this app over https) then try again.");fc.run=false}return}
+  if(FC!==fc){closeFace(true);return}
+  faceLoop()}
+function closeFace(quiet){const bk=!quiet&&FC&&FC.purpose==="signup"?FC.back:null;if(FC)FC.run=false;FC=null;const v=$("#fvid");if(v&&v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}$("#face").classList.add("hide");if(!quiet&&R)renderAll();if(bk)bk()}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),ear=(p,i)=>(dist(p[i+1],p[i+5])+dist(p[i+2],p[i+4]))/(2*dist(p[i],p[i+3]));
+async function faceLoop(){const fc=FC;if(!fc)return;fc.run=true;const v=$("#fvid"),O=new faceapi.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:.5}),ring=$("#fring");
+  let phase="align",stable=0,closed=false,t0=0;ring.classList.remove("ok");
+  const head=fc.step==="enroll"?"Registering your face. ":"";
+  while(FC===fc&&fc.run){
+    let d=null;try{d=await faceapi.detectSingleFace(v,O).withFaceLandmarks()}catch{}
+    if(FC!==fc)return;
+    if(!d){stable=0;phase="align";closed=false;fmsg(head+"Show your face inside the circle (one person only, good light).")}
+    else if(phase==="align"){if(d.detection.box.width>v.videoWidth*.28){fmsg(head+"Hold still…");if(++stable>=4){phase="blink";t0=Date.now();closed=false}}else{stable=0;fmsg(head+"Move a little closer.")}}
+    else if(phase==="blink"){const p=d.landmarks.positions,e=(ear(p,36)+ear(p,42))/2;fmsg("Liveness check: please BLINK once 👁️");
+      if(e<.21)closed=true;else if(closed&&e>.26){phase="match";ring.classList.add("ok");fmsg("Checking…");
+        let f=null;try{f=await faceapi.detectSingleFace(v,O).withFaceLandmarks().withFaceDescriptor()}catch{}
+        if(FC!==fc)return;if(!f){phase="align";stable=0;closed=false;ring.classList.remove("ok");continue}
+        return faceResult(fc,f.descriptor)}
+      if(Date.now()-t0>10000){phase="align";stable=0;closed=false;ferr("Blink not detected — try again.");setTimeout(()=>ferr(""),2500)}}
+    await new Promise(r=>setTimeout(r,120))}}
+function faceResult(fc,desc){if(FC!==fc)return;
+  if(fc.step==="enroll"&&fc.purpose==="signup"){const f=fc.cb;closeFace(true);return f(Array.from(desc))}
+  if(fc.step==="enroll"){R.face={d:Array.from(desc),at:Date.now()};R.faceFails=0;saveR();if(fc.purpose==="online")return faceSuccess();closeFace();return toast("Face re-registered ✔")}
+  const m=faceapi.euclideanDistance(desc,new Float32Array(R.face.d));
+  if(m<FACE_MATCH){R.faceFails=0;saveR();if(fc.purpose==="reenroll"){fc.step="enroll";ferr("");fmsg("Verified. Now register your new face scan.");return setTimeout(faceLoop,900)}return faceSuccess()}
+  R.faceFails=(R.faceFails||0)+1;
+  if(R.faceFails>=FACE_TRIES){R.faceFails=0;R.faceLock=Date.now()+FACE_LOCK_MS;saveR();closeFace();return toast("Face did not match. Too many tries — locked for 5 minutes.",7000)}
+  ferr("Face did not match ("+R.faceFails+"/"+FACE_TRIES+"). Face the camera in good light and try again.");$("#fring").classList.remove("ok");setTimeout(faceLoop,1200)}
+/* demo duplicate-account check; in production do this on your server */
+function faceTaken(d){const a=new Float32Array(d);return users().some(x=>{if(x.role!=="rider")return false;const r=st.get(rkey(x.mobile));return !!(r&&r.face&&faceapi.euclideanDistance(a,new Float32Array(r.face.d))<.45)})}
+function faceSuccess(){faceOk=true;online=true;closeFace(true);toast("Face verified ✔ You are online.");tick();renderAll()}
+
+/* ================= Aadhaar verification (number + UIDAI OTP) ================= */
+/* Real verification must go through a UIDAI-licensed provider (DigiLocker / KUA-AUA / Digio / Signzy / Surepass) from YOUR BACKEND.
+   Set CONFIG.API_URL to enable: POST /kyc/aadhaar/otp {aadhaar,mobile} -> {txn}  and  POST /kyc/aadhaar/verify {txn,otp} -> {ok,ref}.
+   Without it this runs in demo mode with a demo OTP. The full Aadhaar number is never stored — only the last 4 digits. */
+const VD=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]],
+ VP=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+const verhoeff=n=>{let c=0;n.split("").reverse().forEach((d,i)=>c=VD[c][VP[i%8][+d]]);return c===0};
+let AD=null;
+function openAadhaar(onDone,onBack,backLbl,intro,mobile){AD={onDone,onBack,backLbl:backLbl||"Close",intro,mobile,step:1,tries:0,num:"",code:"",txn:""};drawAad()}
+function verifyAadhaar(){openAadhaar(rec=>{R.aadhaar=rec;saveR();renderAll();toast("Aadhaar verified ✔")},null,"Close","Verify your Aadhaar card to be able to go online.",me.mobile)}
+function drawAad(err){if(!AD)return;const last=AD.num.slice(-4);
+  $("#aad").innerHTML=`<h2 class="pg">🪪 Aadhaar verification</h2><p style="margin-bottom:1rem">${esc(AD.intro||"")}</p>`+(AD.step===1?
+   `<input class="in" id="aan" inputmode="numeric" maxlength="14" placeholder="12-digit Aadhaar number" autocomplete="off" oninput="aadFmt(this)" style="letter-spacing:.12em;font-size:1.1rem">
+    <label class="z" style="align-items:flex-start"><input type="checkbox" id="aac" style="margin-top:.2rem"><span class="fine">I consent to Vimaan verifying my Aadhaar with UIDAI to confirm my identity. Vimaan stores only the last 4 digits of my Aadhaar number.</span></label>
+    <div class="err" id="aae">${esc(err||"")}</div><button class="btn p" onclick="aadSend()">Send Aadhaar OTP</button>`:
+   `<div class="card"><b>Enter the Aadhaar OTP</b><p class="fine">A 6-digit OTP was sent by UIDAI to the mobile number linked with Aadhaar XXXX XXXX ${esc(last)}.</p></div>
+    <input class="in" id="aao" inputmode="numeric" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;text-align:center;font-size:1.3rem">
+    <div class="err" id="aae">${esc(err||"")}</div><button class="btn p" onclick="aadVerify()">Verify Aadhaar</button><br><button class="btn" onclick="AD.step=1;AD.num='';drawAad()">Change Aadhaar number</button>`)
+  +`<br><button class="btn" onclick="aadBack()">${esc(AD.backLbl)}</button>`;$("#aad").classList.remove("hide");$("#aad").scrollTop=0}
+function aadFmt(i){i.value=i.value.replace(/\D/g,"").slice(0,12).replace(/(\d{4})(?=\d)/g,"$1 ")}
+const aadHdr={"Content-Type":"application/json"};
+async function aadSend(){const n=$("#aan").value.replace(/\D/g,""),e=$("#aae");
+  if(!/^[2-9]\d{11}$/.test(n)||!verhoeff(n))return e.textContent="Enter a valid 12-digit Aadhaar number.";
+  if(!$("#aac").checked)return e.textContent="Please give your consent to continue.";
+  AD.num=n;
+  if(CONFIG.API_URL){try{const r=await fetch(CONFIG.API_URL+"/kyc/aadhaar/otp",{method:"POST",headers:aadHdr,body:JSON.stringify({aadhaar:n,mobile:AD.mobile})}),j=await r.json();if(!r.ok||!j.txn)throw 0;AD.txn=j.txn}catch{return e.textContent="Couldn't send the Aadhaar OTP. Check the number and try again."}}
+  else{AD.code=String(Math.floor(1e5+Math.random()*9e5));if(CONFIG.DEMO_OTP)toast("Demo Aadhaar OTP: "+AD.code,15000)}
+  AD.step=2;AD.tries=0;drawAad()}
+async function aadVerify(){const v=$("#aao").value.trim(),e=$("#aae");let ok=false,ref="";
+  if(!/^\d{6}$/.test(v))return e.textContent="Enter the 6-digit OTP.";
+  if(CONFIG.API_URL){try{const r=await fetch(CONFIG.API_URL+"/kyc/aadhaar/verify",{method:"POST",headers:aadHdr,body:JSON.stringify({txn:AD.txn,otp:v})}),j=await r.json();ok=r.ok&&!!j.ok;ref=j.ref||""}catch{return e.textContent="Couldn't verify right now. Try again."}}
+  else{ok=v===AD.code;ref="AD"+Date.now().toString(36).toUpperCase()}
+  if(!ok){if(++AD.tries>=3){AD.step=1;AD.num="";return drawAad("Too many wrong OTPs. Please start again.")}return e.textContent="Incorrect OTP ("+AD.tries+"/3)."}
+  const rec={ok:true,last4:AD.num.slice(-4),at:Date.now(),ref},f=AD.onDone;AD=null;$("#aad").classList.add("hide");f(rec)}
+function aadBack(){const b=AD&&AD.onBack;AD=null;$("#aad").classList.add("hide");if(b)b()}
+
+/* resume a logged-in session */
+(async function(){const u=st.get("vm_session");if(!(u&&u.role==="rider"&&st.get(rkey(u.mobile))))return;
+  if(CONFIG.REAL_GPS)await startGps();   // silent when the browser already remembers "allow"
+  const d=await device(),b=loginBlock(d.bat,d.chg,d.gps);if(b){toast(b,6000);return}start(u)})();
+</script></body></html>
