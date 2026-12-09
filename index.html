@@ -90,7 +90,7 @@ function payoutBlock(amt,bal,upi,pending,kyc){if(kyc!=="approved")return"Your ac
 /*END RULES*/
 
 /* ================= CONFIG ================= */
-const CONFIG={DEMO_OTP:true, DEMO_AUTO_APPROVE:true, REAL_GPS:true, FACE_VERIFY:true};   // DEMO_AUTO_APPROVE: in real use an admin approves riders. REAL_GPS:false skips the browser GPS check.
+const CONFIG={DEMO_OTP:true, DEMO_AUTO_APPROVE:true, REAL_GPS:true, FACE_VERIFY:true, DEMO_SHOW_OTP:false};   // DEMO_AUTO_APPROVE: in real use an admin approves riders. REAL_GPS:false skips the browser GPS check.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],inr=n=>(n<0?"−":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const st={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -155,6 +155,7 @@ function delAcc(){if(R.ride||R.payouts.some(p=>p.status==="requested"))return to
 function goOffline(){online=false;faceOk=false;clearTimeout(reqTimer);reqTimer=null;clearTimeout(expT);if(R&&R.ride&&R.ride.status==="requested"){R.ride=null;saveR()}}
 async function tick(){if(!me)return;const d=await device();gpsOk=d.gps;
   if(online&&(!faceOk&&CONFIG.FACE_VERIFY))goOffline();   // can never be online without a passed face check
+  {const lv=st.get("vm_live_ride",null);if(R.ride&&R.ride.status==="assigned"&&lv&&lv.status==="cancelled"&&lv.by==="customer"&&lv.at>(R.ride.acceptedAt||0)){R.ride=null;saveR();toast("The customer cancelled this ride.",6000)}}
   const act=batteryAction(d.bat,d.chg,!!R.ride);R.low=act==="warn";saveR();
   if(act==="logout")return endSession("Battery is 15% or lower and the phone is not charging.\n\nYou have been logged out. Charge your phone to log in again.");
   $("#lock").classList.toggle("hide",gpsOk);if(!gpsOk&&(!R.ride||R.ride.status==="requested"))goOffline()
@@ -168,7 +169,7 @@ function newRide(){reqTimer=null;if(!online||(CONFIG.FACE_VERIFY&&!faceOk)||R.ri
   expT=setTimeout(()=>{if(R&&R.ride&&R.ride.id===id&&R.ride.status==="requested"){R.ride=null;saveR();toast("Ride request expired.");renderDrive();tick()}},30000);renderDrive()}
 /* a ride can be accepted ONLY while online (GPS on + face verified) */
 function acceptRide(){const r=R&&R.ride;if(!r||r.status!=="requested")return;if(!online||!gpsOk||(CONFIG.FACE_VERIFY&&!faceOk)){R.ride=null;saveR();renderDrive();return toast("Go online (with face verification) to accept rides.",6000)}
-  clearTimeout(expT);r.status="assigned";saveR();toast("Ride accepted. Go to pickup.");renderDrive()}
+  clearTimeout(expT);r.status="assigned";r.acceptedAt=Date.now();saveR();toast("Ride accepted. Go to pickup.");renderDrive()}
 function declineRide(){if(!R.ride||R.ride.status!=="requested")return;clearTimeout(expT);R.ride=null;saveR();renderDrive();tick()}
 
 /* ================= tabs + render ================= */
@@ -193,12 +194,21 @@ function renderDrive(){if(!R)return;const r=R.ride,blk=onlineBlock(R,lostOpen())
   else{const asg=r.status==="assigned";h+=`<div class="card"><h2 style="font-size:1.35rem">${asg?"Go to pickup":"Trip in progress"}</h2><p><b>${esc(r.customer)}</b></p><p>${asg?"Pickup: "+esc(r.pickup):"Drop: "+esc(r.drop)}</p>
     <div class="info"><div><span>Fare</span><b>${inr(r.fare)}</b></div><div><span>Pay</span><b>${r.pay.toUpperCase()}</b></div><div><span>Distance</span><b>${r.km} km</b></div></div>
     <button class="btn" onclick="navTo()">🧭 Navigate ${asg?"to pickup":"to drop"}</button><br>`;
-    if(asg)h+=`<input class="in" id="rotp" inputmode="numeric" maxlength="4" placeholder="Customer's 4-digit ride OTP" style="text-align:center;font-size:1.2rem;letter-spacing:.3em"><p class="fine">(demo) customer's OTP: <b>${r.otp}</b></p><br><button class="btn p" onclick="startTrip()">Start trip</button><br><button class="btn red" onclick="cancelRide()">Cancel ride</button>`;
+    if(asg)h+=`<input class="in" id="rotp" inputmode="numeric" maxlength="4" placeholder="Customer's 4-digit ride OTP" style="text-align:center;font-size:1.2rem;letter-spacing:.3em"><p class="fine">Ask the customer to show their 4-digit ride OTP and type it here. The trip starts only with the customer's OTP.</p>${CONFIG.DEMO_SHOW_OTP?`<p class="fine">(demo) OTP: <b>${r.otp}</b></p>`:""}<br><button class="btn p" onclick="startTrip()">Start trip</button><br><button class="btn red" onclick="cancelRide()">Cancel ride</button>`;
     else h+=`<p class="fine">Live location is being shared with your emergency contacts. At the destination, photograph the vehicle, confirm payment, then finish. You can't take the next ride until then.</p><br><button class="btn p" onclick="openInsp()">Finish trip</button>`;h+="</div>"}
   $("#v-drive").innerHTML=h;const sw=$("#onl");if(sw)sw.onchange=()=>{if(sw.checked){const b=blk||(!gpsOk&&"Turn on GPS first.");if(b){sw.checked=false;return toast(b,6000)}sw.checked=false;if(CONFIG.FACE_VERIFY)openFace("online");else{online=true;faceOk=true;tick()}}else{goOffline();renderDrive()}}}
 function navTo(){const r=R.ride;toast("Opens Google Maps to "+(r.status==="assigned"?r.pickup:r.drop)+" in the real app")}
-function startTrip(){const r=R.ride;if(!r||r.status!=="assigned")return;if($("#rotp").value.trim()!==r.otp)return toast("Wrong OTP — ask the customer again.");r.status="ongoing";saveR();toast("Trip started. Live location sharing with emergency contacts has begun.",6000);renderDrive()}
-function cancelRide(){if(R.ride&&R.ride.status==="ongoing")return toast("The trip has started — it can't be cancelled after OTP confirmation.");R.ride=null;saveR();renderDrive();tick()}
+async function startTrip(){const r=R.ride;if(!r||r.status!=="assigned")return;
+  if(r.otpLock&&Date.now()<r.otpLock)return toast("Too many wrong OTPs. Try again in "+Math.ceil((r.otpLock-Date.now())/1000)+" s.");
+  const code=($("#rotp").value||"").trim();if(!/^\d{4}$/.test(code))return toast("Enter the customer's 4-digit ride OTP.");
+  let ok=false,msg="Wrong OTP — ask the customer to show it again.";
+  if(CONFIG.API_URL){try{const x=await fetch(CONFIG.API_URL+"/rides/"+r.id+"/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({otp:code,rider:me.mobile})}),j=await x.json();ok=x.ok&&!!j.ok}catch{return toast("Couldn't reach the server. Try again.")}}
+  else{const live=st.get("vm_live_ride",null);   // demo: the customer app (same browser) publishes the OTP it is showing
+    if(live&&Date.now()-live.at<72e5){if(live.status!=="arrived")msg="The customer's ride isn't at the pickup point yet.";else{ok=code===live.otp;if(ok){live.status="started";live.startedAt=Date.now();live.riderMobile=me.mobile;st.set("vm_live_ride",live)}}}
+    else ok=code===r.otp}   // standalone demo (no customer app open)
+  if(!ok){r.otpFails=(r.otpFails||0)+1;if(r.otpFails>=5){r.otpFails=0;r.otpLock=Date.now()+60000;msg="Too many wrong OTPs. Locked for 1 minute."}saveR();return toast(msg)}
+  r.otpFails=0;r.status="ongoing";saveR();toast("OTP confirmed ✔ Trip started. Live location sharing with emergency contacts has begun.",6000);renderDrive()}
+function cancelRide(){if(!R.ride||R.ride.status!=="assigned")return;const lv=st.get("vm_live_ride",null);if(lv&&lv.status!=="started"&&lv.status!=="cancelled")st.set("vm_live_ride",{...lv,status:"cancelled",by:"rider",at:Date.now()});R.ride=null;saveR();renderDrive();tick()}
 
 /* ================= finish trip: photos of every area + payment ================= */
 function openInsp(){const r=R.ride;cashOk=false;clearTimeout(paidTimer);if(r.pay==="upi"&&!r.paid)paidTimer=setTimeout(()=>{if(R&&R.ride){R.ride.paid=true;saveR();drawInsp()}},4500);drawInsp();$("#insp").classList.remove("hide")}
